@@ -1,0 +1,22 @@
+services:
+  db:
+    container_name: postgress_container
+    image: postgres:14.17
+    ports:
+      - 5000:5432
+    environment:
+      - POSTGRES_DB=db
+      - POSTGRES_USER=db_user
+      - POSTGRES_PASSWORD=db_password
+    volumes:
+      - ./postgres/data:/var/lib/postgresql/data
+
+  af:
+    container_name: af_container
+    image: apache/airflow:3.2
+    ports:
+      - 8000:8000
+    environment:
+      - AIRFLOW_DATABASE_SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@db:5432/airflow_db
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
